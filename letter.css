@@ -1,0 +1,766 @@
+/* --------------------- */
+/* RESET */
+/* --------------------- */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+body{
+
+    font-family:"Poppins",sans-serif;
+
+    background:#000;
+
+    color:white;
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+    text-align:center;
+
+}
+
+
+
+
+/* --------------------- */
+/* FOND */
+/* --------------------- */
+
+
+#particles{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(circle,
+    rgba(255,215,0,.15),
+    transparent 25%),
+
+    #000;
+
+    z-index:-2;
+
+}
+
+
+
+#hearts{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+}
+
+
+
+/* --------------------- */
+/* MUSIQUE */
+/* --------------------- */
+
+
+#musicButton{
+
+    position:fixed;
+
+    top:20px;
+
+    right:20px;
+
+    padding:12px 25px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:#FFD700;
+
+    color:#000;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    z-index:10;
+
+}
+
+
+
+/* --------------------- */
+/* CADEAU */
+/* --------------------- */
+
+
+.gift-section{
+
+    min-height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+
+
+.gift-section h1{
+
+    color:#FFD700;
+
+    margin-bottom:60px;
+
+}
+
+
+
+.gift{
+
+    position:relative;
+
+    width:220px;
+
+    height:170px;
+
+    cursor:pointer;
+
+    animation:floatGift 3s infinite ease-in-out;
+
+}
+
+
+
+@keyframes floatGift{
+
+
+50%{
+
+transform:translateY(-20px);
+
+}
+
+
+}
+
+
+
+
+
+.box{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:220px;
+
+    height:140px;
+
+    background:#8b0000;
+
+    border:5px solid gold;
+
+}
+
+
+
+.lid{
+
+    position:absolute;
+
+    top:0;
+
+    width:220px;
+
+    height:40px;
+
+    background:#b30000;
+
+    border:5px solid gold;
+
+    transform-origin:bottom;
+
+    transition:1s;
+
+    z-index:2;
+
+}
+
+
+
+.ribbon{
+
+    position:absolute;
+
+    left:95px;
+
+    top:0;
+
+    width:30px;
+
+    height:170px;
+
+    background:gold;
+
+}
+
+
+
+
+
+.gift.open .lid{
+
+    transform:
+
+    rotateX(120deg)
+
+    translateY(-40px);
+
+}
+
+
+
+
+
+
+
+/* --------------------- */
+/* ENVELOPPE */
+/* --------------------- */
+
+
+.envelope-section{
+
+    min-height:100vh;
+
+    display:none;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+
+
+.envelope{
+
+    width:280px;
+
+    height:180px;
+
+    background:#f5e6c8;
+
+    position:relative;
+
+    cursor:pointer;
+
+    border-radius:10px;
+
+    box-shadow:0 0 40px gold;
+
+}
+
+
+
+.flap{
+
+    position:absolute;
+
+    top:0;
+
+    width:100%;
+
+    height:100%;
+
+    background:#e8d3a5;
+
+    clip-path:polygon(0 0,100% 0,50% 60%);
+
+    transition:1s;
+
+    transform-origin:top;
+
+}
+
+
+
+.envelope.open .flap{
+
+    transform:rotateX(180deg);
+
+}
+
+
+
+/* --------------------- */
+/* LETTRE */
+/* --------------------- */
+
+
+.letter-section{
+
+    min-height:100vh;
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:30px;
+
+}
+
+
+
+.letter{
+
+    max-width:700px;
+
+    background:#fff5dc;
+
+    color:#333;
+
+    padding:40px;
+
+    border-radius:20px;
+
+    box-shadow:
+
+    0 0 50px gold;
+
+    font-size:18px;
+
+    line-height:1.8;
+
+    animation:paper 2s;
+
+}
+
+
+
+@keyframes paper{
+
+
+from{
+
+transform:scaleY(0);
+
+}
+
+
+to{
+
+transform:scaleY(1);
+
+}
+
+
+}
+
+
+
+
+.letter h2{
+
+    color:#b8860b;
+
+    margin-bottom:30px;
+
+}
+
+
+
+/* --------------------- */
+/* TELEPHONE */
+/* --------------------- */
+
+
+@media(max-width:600px){
+
+
+.gift{
+
+transform:scale(.8);
+
+}
+
+
+.letter{
+
+padding:25px;
+
+font-size:16px;
+
+}
+
+
+}
+/* --------------------- */
+/* LOADER LUXE */
+/* --------------------- */
+
+#loader{
+
+position:fixed;
+
+inset:0;
+
+background:#000;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+z-index:9999;
+
+animation:hideLoader 3s forwards;
+
+}
+
+
+.loader-text{
+
+color:#FFD700;
+
+font-size:clamp(1.8rem,5vw,3rem);
+
+font-weight:bold;
+
+text-align:center;
+
+animation:pulse 1.5s infinite;
+
+}
+
+
+
+@keyframes pulse{
+
+
+50%{
+
+transform:scale(1.1);
+
+text-shadow:0 0 30px gold;
+
+}
+
+
+}
+
+
+
+@keyframes hideLoader{
+
+
+0%{
+
+opacity:1;
+
+}
+
+
+80%{
+
+opacity:1;
+
+}
+
+
+100%{
+
+opacity:0;
+
+visibility:hidden;
+
+}
+
+
+}
+/* --------------------- */
+/* FEUX D'ARTIFICE */
+/* --------------------- */
+
+
+.firework{
+
+position:fixed;
+
+width:6px;
+
+height:6px;
+
+background:gold;
+
+border-radius:50%;
+
+pointer-events:none;
+
+animation:explode 1.5s forwards;
+
+}
+
+
+
+@keyframes explode{
+
+
+0%{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+
+100%{
+
+transform:
+translate(
+var(--x),
+var(--y)
+)
+scale(0);
+
+opacity:0;
+
+}
+
+
+}
+/* --------------------- */
+/* EFFET LETTRE MAGIQUE */
+/* --------------------- */
+
+
+.letter{
+
+transform-origin:top;
+
+animation:openPaper 2s ease;
+
+}
+
+
+
+@keyframes openPaper{
+
+
+from{
+
+transform:
+scaleY(0);
+
+opacity:0;
+
+}
+
+
+to{
+
+transform:
+scaleY(1);
+
+opacity:1;
+
+}
+
+
+}
+
+
+
+
+#letterText{
+
+white-space:pre-line;
+
+}
+/* --------------------- */
+/* CADEAU PLUS REALISTE */
+/* --------------------- */
+
+
+.gift{
+
+perspective:800px;
+
+}
+
+
+
+.glow{
+
+position:absolute;
+
+width:250px;
+
+height:250px;
+
+background:gold;
+
+border-radius:50%;
+
+filter:blur(50px);
+
+opacity:0;
+
+transition:1s;
+
+}
+
+
+
+.gift.open .glow{
+
+opacity:.7;
+
+}
+
+
+
+
+
+.lid{
+
+transform-origin:bottom;
+
+}
+
+
+
+.gift.open .lid{
+
+transform:
+
+rotateX(120deg)
+
+translateY(-50px);
+
+}
+
+
+
+
+.ribbon{
+
+background:gold;
+
+position:absolute;
+
+z-index:3;
+
+transition:1s;
+
+}
+
+
+
+.ribbon.vertical{
+
+width:30px;
+
+height:170px;
+
+left:95px;
+
+top:0;
+
+}
+
+
+
+.ribbon.horizontal{
+
+width:220px;
+
+height:30px;
+
+top:55px;
+
+left:0;
+
+}
+
+
+
+.gift.open .ribbon{
+
+opacity:0;
+
+transform:scale(0);
+
+}
+
+
+
+
+
+
+/* ETOILES QUI SORTENT */
+
+
+.sparkle{
+
+position:absolute;
+
+width:8px;
+
+height:8px;
+
+background:gold;
+
+border-radius:50%;
+
+animation:pop 1s forwards;
+
+}
+
+
+
+@keyframes pop{
+
+
+from{
+
+transform:translateY(0);
+
+opacity:1;
+
+}
+
+
+to{
+
+transform:
+translateY(-150px)
+scale(0);
+
+opacity:0;
+
+}
+
+
+}
